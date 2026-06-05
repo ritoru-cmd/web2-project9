@@ -6,6 +6,9 @@ use App\Http\Controllers\InventarisAjaxController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InventarisController;
 use App\Http\Controllers\KategoriController;
+use Barryvdh\DomPDF\Facade\Pdf;
+use App\Http\Controllers\LaporanInventarisController;
+
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -62,6 +65,17 @@ Route::middleware('auth')->group(function () {
         )->name('inventaris.destroy');
 
     });
+    Route::middleware('auth')->group(function () {
+        Route::prefix('laporan')->name('laporan.')->group(function () {
+            Route::get('/inventaris', [LaporanInventarisController::class, 'index'])
+                ->name('inventaris.index');
+            Route::get('/inventaris/pdf', [LaporanInventarisController::class, 'pdf'])
+                ->name('inventaris.pdf');
+            Route::get('/inventaris/excel', [LaporanInventarisController::class, 'excel'])
+                ->name('inventaris.excel');
+        });
+    });
+
 
     Route::prefix('ajax')->name('ajax.')->group(function () {
 
@@ -113,5 +127,7 @@ Route::middleware('auth')->group(function () {
         [KategoriController::class, 'quickStore']
     )->middleware('admin')
         ->name('kategori.quick-store');
+
+
 
 });

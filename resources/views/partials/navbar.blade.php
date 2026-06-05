@@ -5,39 +5,42 @@
             Inventaris
         </a>
         @auth
-        @if (auth()->user()->role === 'admin')
-            <a href="{{ route('inventaris.create') }}"
-                class="{{ request()->routeIs('inventaris.create') ? 'active' : '' }}">
-                Tambah Barang
-            </a>
-        @else
-            <a href="{{ route('inventaris.create') }}" onclick="alert('Fitur ini hanya dapat diakses Admin')"
-                class="{{ request()->routeIs('inventaris.create') ? 'active' : '' }}">
-                Tambah Barang 🔒
-            </a>
-        @endif
+            <a href="{{ route('laporan.inventaris.index') }}">Laporan</a>
         @endauth
         @auth
-        @if (auth()->user()->role === 'admin')
-            <a href="{{ route('kategori.index') }}">
-                Kategori
-            </a>
-        @else
-            <a href="{{ route('kategori.index') }}" onclick="alert('Fitur ini hanya dapat diakses Admin')">
-                Kategori 🔒
-            </a>
-        @endif
+            @if (auth()->user()->role === 'admin')
+                <a href="{{ route('inventaris.create') }}"
+                    class="{{ request()->routeIs('inventaris.create') ? 'active' : '' }}">
+                    Tambah Barang
+                </a>
+            @else
+                <a href="{{ route('inventaris.create') }}" onclick="alert('Fitur ini hanya dapat diakses Admin')"
+                    class="{{ request()->routeIs('inventaris.create') ? 'active' : '' }}">
+                    Tambah Barang 🔒
+                </a>
+            @endif
         @endauth
-         @auth
-        @if (auth()->user()->role === 'admin')
-            <a href="{{ route('kategori.create') }}" class="{{ request()->routeIs('kategori.create') ? 'active' : '' }}">
-                Tambah Kategori
-            </a>
-        @else
-            <a href="{{ route('kategori.create') }}" onclick="alert('Fitur ini hanya dapat diakses Admin')">
-                Tambah Kategori 🔒
-            </a>
-        @endif
+        @auth
+            @if (auth()->user()->role === 'admin')
+                <a href="{{ route('kategori.index') }}">
+                    Kategori
+                </a>
+            @else
+                <a href="{{ route('kategori.index') }}" onclick="alert('Fitur ini hanya dapat diakses Admin')">
+                    Kategori 🔒
+                </a>
+            @endif
+        @endauth
+        @auth
+            @if (auth()->user()->role === 'admin')
+                <a href="{{ route('kategori.create') }}" class="{{ request()->routeIs('kategori.create') ? 'active' : '' }}">
+                    Tambah Kategori
+                </a>
+            @else
+                <a href="{{ route('kategori.create') }}" onclick="alert('Fitur ini hanya dapat diakses Admin')">
+                    Tambah Kategori 🔒
+                </a>
+            @endif
         @endauth
         <form method="POST" action="{{ route('logout') }}" style="display:inline;">
 
